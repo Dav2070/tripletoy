@@ -1,0 +1,100 @@
+:host {
+	display: block;
+	margin-top: 64px;
+}
+
+.drawing {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 28px 48px;
+	padding: 36px 40px;
+	background-color: color-mix(in srgb, #9b5cf6 14%, var(--dav-color-surface));
+	border: 2px solid #9b5cf6;
+	border-radius: 24px;
+	box-shadow: 6px 6px 0 #9b5cf6;
+}
+
+[dir="rtl"] .drawing {
+	box-shadow: -6px 6px 0 #9b5cf6;
+}
+
+.drawing-art {
+	flex: 1 1 320px;
+	max-width: 460px;
+}
+
+.drawing-art img {
+	display: block;
+	width: 100%;
+	border-radius: 18px;
+}
+
+.drawing-text {
+	flex: 1 1 360px;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 14px;
+}
+
+.drawing-badge {
+	padding: 4px 12px;
+	font-size: 14px;
+	font-weight: 800;
+	color: #5b2fb0;
+	background-color: white;
+	border-radius: 999px;
+}
+
+.drawing-title {
+	margin: 0;
+	font-size: 36px;
+	font-weight: 600;
+	line-height: 1.15;
+}
+
+.drawing-description {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 600;
+	line-height: 1.55;
+	color: var(--dav-color-on-surface-variant);
+}
+
+.drawing-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 14px 20px;
+}
+
+.drawing-button {
+	display: inline-flex;
+	align-items: center;
+	min-height: 48px;
+	padding: 0 22px;
+	font-weight: 800;
+	color: white;
+	text-decoration: none;
+	background-color: #6d3fd1;
+	border-radius: 999px;
+}
+
+.drawing-price {
+	font-weight: 800;
+}
+
+@media only screen and (max-width: 700px) {
+	:host {
+		margin-top: 44px;
+	}
+
+	.drawing {
+		padding: 22px 20px;
+	}
+
+	.drawing-title {
+		font-size: 26px;
+	}
+}

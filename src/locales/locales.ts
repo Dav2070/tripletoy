@@ -35,7 +35,7 @@ const enDefaults = {
 	startPage: {
 		headline: "Toys that make kids happy twice",
 		subhead:
-			"3pletoy is the marketplace for used toys. Give teddy bears, bricks and board games a second home and find little treasures for a small price.",
+			"Buy and sell used toys, find handmade jewelry for kids and events nearby, and discover a playground full of videos and puzzles – all in one place.",
 		browse: "Discover toys",
 		sell: "Sell a toy",
 		howTitle: "How it works",
@@ -46,19 +46,9 @@ const enDefaults = {
 		step2Title: "Discover & buy",
 		step2Text:
 			"Browse the toys and pay conveniently and securely online.",
-		step3Title: "Ship & enjoy",
+		step3Title: "Hand over & enjoy",
 		step3Text:
-			"The delivery address comes straight from the checkout. The seller ships the toy and a child is happy.",
-		whyTitle: "Why 3pletoy?",
-		benefit1Title: "Sustainable",
-		benefit1Text:
-			"Well-kept toys are passed on instead of thrown away. That saves resources and clutter.",
-		benefit2Title: "Affordable",
-		benefit2Text:
-			"Used treasures at fair prices that the sellers set themselves.",
-		benefit3Title: "Easy",
-		benefit3Text:
-			"No complicated sign-up: one dav account is enough for buying and selling.",
+			"You arrange the handover in the chat or the toy is shipped – and a child is happy.",
 		sortInfo:
 			"Sorted by distance. Your location is not stored. Toys without a known position come last.",
 		sortNewestInfo:
@@ -76,6 +66,32 @@ const enDefaults = {
 		noToys: "No toys have been listed yet",
 		loadMore: "Load more",
 		allToys: "View all toys",
+		areasLabel: "All areas",
+		areaToysHint: "Buy & sell",
+		areaJewelryHint: "Handmade",
+		areaDrawingHint: "Becomes a toy",
+		areaEventsHint: "Near you",
+		areaPlaygroundHint: "Videos & puzzles",
+		productsSubtitle: "Straight from us",
+		toysSubtitle: "Used, affordable and often just a few streets away",
+		jewelryTitle: "Handmade jewelry",
+		jewelrySubtitle: "Made with love by hand, just right for the little ones",
+		allJewelry: "See all jewelry",
+		drawingTitle: "Your child's drawing as a real toy",
+		drawingText: "Handmade, painted by hand and made from the original – a figure that exists only once.",
+		drawingButton: "Upload a drawing",
+		drawingPrice: "{0} per figure",
+		drawingImageAlt: "Drawing of two cuddling sloths next to the finished figure",
+		eventsTitle: "Events near you",
+		eventsSubtitle: "Things to do with the kids",
+		allEvents: "All events",
+		eventsNone: "There are no upcoming events near you right now.",
+		eventsNoLocation: "Allow access to your location to see the events near you.",
+		playgroundSubtitle: "Watch videos and collect coins",
+		openPlayground: "Go to the playground",
+		puzzlesTitle: "Puzzles",
+		puzzlesText: "Tricky puzzles for clever minds.",
+		comingSoon: "Coming soon",
 		sellFirst: "List the first toy"
 	},
 	drawingPage: {
@@ -445,7 +461,7 @@ const deDefaults: typeof enDefaults = {
 	startPage: {
 		headline: "Spielzeug, das zweimal Freude macht",
 		subhead:
-			"3pletoy ist der Marktplatz für gebrauchte Spielzeuge. Gib Teddy, Bausteinen und Gesellschaftsspielen ein zweites Zuhause und finde kleine Schätze für wenig Geld.",
+			"Gebrauchte Spielzeuge kaufen und verkaufen, handgemachter Schmuck für Kinder, Events in deiner Nähe und ein Spielplatz voller Videos und Rätsel – alles an einem Ort.",
 		browse: "Spielzeuge entdecken",
 		sell: "Spielzeug verkaufen",
 		howTitle: "So funktioniert’s",
@@ -456,19 +472,9 @@ const deDefaults: typeof enDefaults = {
 		step2Title: "Entdecken & kaufen",
 		step2Text:
 			"Stöbere durch die Spielzeuge und bezahle bequem und sicher online.",
-		step3Title: "Verschicken & freuen",
+		step3Title: "Übergeben & freuen",
 		step3Text:
-			"Die Lieferadresse kommt direkt aus dem Checkout. Der Verkäufer verschickt das Spielzeug, und ein Kind freut sich.",
-		whyTitle: "Warum 3pletoy?",
-		benefit1Title: "Nachhaltig",
-		benefit1Text:
-			"Gut erhaltene Spielzeuge werden weitergegeben statt weggeworfen. Das spart Ressourcen und schafft Platz.",
-		benefit2Title: "Günstig",
-		benefit2Text:
-			"Gebrauchte Schätze zu fairen Preisen, die die Verkäufer selbst festlegen.",
-		benefit3Title: "Einfach",
-		benefit3Text:
-			"Ohne komplizierte Anmeldung: Ein dav-Account genügt zum Kaufen und Verkaufen.",
+			"Ihr verabredet euch im Chat oder das Spielzeug wird verschickt – und ein Kind freut sich.",
 		sortInfo:
 			"Nach Entfernung sortiert. Dein Standort wird nicht gespeichert. Spielzeuge ohne bekannte Position stehen am Ende.",
 		sortNewestInfo:
@@ -486,6 +492,32 @@ const deDefaults: typeof enDefaults = {
 		noToys: "Es wurden noch keine Spielzeuge eingestellt",
 		loadMore: "Mehr laden",
 		allToys: "Alle Spielzeuge ansehen",
+		areasLabel: "Alle Bereiche",
+		areaToysHint: "Kaufen & verkaufen",
+		areaJewelryHint: "Handgemacht",
+		areaDrawingHint: "Wird zum Spielzeug",
+		areaEventsHint: "In deiner Nähe",
+		areaPlaygroundHint: "Videos & Rätsel",
+		productsSubtitle: "Direkt von uns",
+		toysSubtitle: "Gebraucht, günstig und oft nur ein paar Straßen entfernt",
+		jewelryTitle: "Handgemachter Schmuck",
+		jewelrySubtitle: "Liebevoll von Hand gemacht, genau richtig für die Kleinen",
+		allJewelry: "Allen Schmuck ansehen",
+		drawingTitle: "Die Zeichnung deines Kindes als echtes Spielzeug",
+		drawingText: "Handgemacht, von Hand bemalt und nach dem Original gestaltet – eine Figur, die es nur einmal gibt.",
+		drawingButton: "Zeichnung hochladen",
+		drawingPrice: "{0} pro Figur",
+		drawingImageAlt: "Zeichnung von zwei kuschelnden Faultieren neben der fertigen Figur",
+		eventsTitle: "Events in deiner Nähe",
+		eventsSubtitle: "Das kannst du mit den Kindern unternehmen",
+		allEvents: "Alle Events",
+		eventsNone: "Gerade gibt es keine bevorstehenden Events in deiner Nähe.",
+		eventsNoLocation: "Erlaube den Zugriff auf deinen Standort, um die Events in deiner Nähe zu sehen.",
+		playgroundSubtitle: "Videos schauen und Coins sammeln",
+		openPlayground: "Zum Spielplatz",
+		puzzlesTitle: "Rätsel",
+		puzzlesText: "Knifflige Rätsel für schlaue Köpfe.",
+		comingSoon: "Bald verfügbar",
 		sellFirst: "Erstes Spielzeug einstellen"
 	},
 	drawingPage: {
@@ -858,7 +890,7 @@ const faDefaults: typeof enDefaults = {
 	startPage: {
 		headline: "اسباب‌بازی‌هایی که دو بار بچه‌ها را شاد می‌کنند",
 		subhead:
-			"3pletoy بازار اسباب‌بازی‌های دست دوم است. به عروسک‌های خرسی، لگوها و بازی‌های فکری خانه‌ای دوباره بدهید و گنجینه‌های کوچک را با قیمتی مناسب پیدا کنید.",
+			"اسباب‌بازی‌های دست دوم را بخرید و بفروشید، زیورآلات دست‌ساز برای کودکان و رویدادهای نزدیک را پیدا کنید و زمین بازی پر از ویدیو و معما را کشف کنید – همه در یک جا.",
 		browse: "کشف اسباب‌بازی‌ها",
 		sell: "فروش اسباب‌بازی",
 		howTitle: "چطور کار می‌کند",
@@ -868,17 +900,9 @@ const faDefaults: typeof enDefaults = {
 			"چند عکس بگیرید، توضیح کوتاهی بنویسید و قیمت را تعیین کنید. اسباب‌بازی شما بلافاصله برای همه قابل مشاهده است.",
 		step2Title: "کشف کنید و بخرید",
 		step2Text: "اسباب‌بازی‌ها را ببینید و راحت و امن به‌صورت آنلاین پرداخت کنید.",
-		step3Title: "ارسال کنید و لذت ببرید",
+		step3Title: "تحویل دهید و لذت ببرید",
 		step3Text:
-			"آدرس تحویل مستقیماً از صفحهٔ پرداخت می‌آید. فروشنده اسباب‌بازی را ارسال می‌کند و یک کودک شاد می‌شود.",
-		whyTitle: "چرا 3pletoy؟",
-		benefit1Title: "پایدار",
-		benefit1Text:
-			"اسباب‌بازی‌های سالم به جای دور ریخته شدن به دیگران می‌رسند. این کار در منابع صرفه‌جویی می‌کند و از شلوغی خانه می‌کاهد.",
-		benefit2Title: "مقرون‌به‌صرفه",
-		benefit2Text: "گنجینه‌های دست دوم با قیمت‌های منصفانه‌ای که خود فروشندگان تعیین می‌کنند.",
-		benefit3Title: "ساده",
-		benefit3Text: "بدون ثبت‌نام پیچیده: یک حساب dav برای خرید و فروش کافی است.",
+			"در گفتگو برای تحویل قرار می‌گذارید یا اسباب‌بازی ارسال می‌شود – و یک کودک شاد می‌شود.",
 		sortInfo:
 			"مرتب‌شده بر اساس فاصله. موقعیت شما ذخیره نمی‌شود. اسباب‌بازی‌های بدون موقعیت مشخص در انتها می‌آیند.",
 		sortNewestInfo:
@@ -896,6 +920,32 @@ const faDefaults: typeof enDefaults = {
 		noToys: "هنوز هیچ اسباب‌بازی‌ای آگهی نشده است",
 		loadMore: "نمایش بیشتر",
 		allToys: "مشاهدهٔ همهٔ اسباب‌بازی‌ها",
+		areasLabel: "همهٔ بخش‌ها",
+		areaToysHint: "خرید و فروش",
+		areaJewelryHint: "دست‌ساز",
+		areaDrawingHint: "تبدیل به اسباب‌بازی",
+		areaEventsHint: "نزدیک شما",
+		areaPlaygroundHint: "ویدیو و معما",
+		productsSubtitle: "مستقیم از ما",
+		toysSubtitle: "دست دوم، ارزان و اغلب فقط چند خیابان آن‌طرف‌تر",
+		jewelryTitle: "زیورآلات دست‌ساز",
+		jewelrySubtitle: "با عشق و با دست ساخته شده، مناسب کوچولوها",
+		allJewelry: "دیدن همهٔ زیورآلات",
+		drawingTitle: "نقاشی فرزندتان به‌عنوان یک اسباب‌بازی واقعی",
+		drawingText: "دست‌ساز، با رنگ‌آمیزی دستی و ساخته‌شده از روی نقاشی اصلی – عروسکی که فقط یک بار وجود دارد.",
+		drawingButton: "بارگذاری نقاشی",
+		drawingPrice: "{0} برای هر عروسک",
+		drawingImageAlt: "نقاشی دو تنبل در آغوش هم در کنار عروسک تمام‌شده",
+		eventsTitle: "رویدادهای نزدیک شما",
+		eventsSubtitle: "برنامه‌هایی برای انجام با بچه‌ها",
+		allEvents: "همهٔ رویدادها",
+		eventsNone: "در حال حاضر رویداد پیش‌رویی در نزدیکی شما وجود ندارد.",
+		eventsNoLocation: "برای دیدن رویدادهای نزدیک، اجازهٔ دسترسی به موقعیت خود را بدهید.",
+		playgroundSubtitle: "ویدیو ببین و سکه جمع کن",
+		openPlayground: "رفتن به زمین بازی",
+		puzzlesTitle: "معماها",
+		puzzlesText: "معماهای سخت برای ذهن‌های باهوش.",
+		comingSoon: "به‌زودی",
 		sellFirst: "اولین اسباب‌بازی را آگهی کنید"
 	},
 	drawingPage: {

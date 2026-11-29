@@ -1,0 +1,47 @@
+<section class="section band band-playground" aria-labelledby="playground-title">
+	<div class="section-header">
+		<div>
+			<h2 id="playground-title" class="section-title">{{ miscLocale.playground }}</h2>
+			<p class="section-subtitle">{{ locale.playgroundSubtitle }}</p>
+		</div>
+		<a class="section-link" routerLink="/playground">
+			{{ locale.openPlayground }}
+			<fa-icon class="forward-arrow" [icon]="faArrowRight"></fa-icon>
+		</a>
+	</div>
+
+	<div class="playground">
+		@if (videos.length > 0) {
+		<div class="videos">
+			@for (video of videos; track video.uuid) {
+			<a class="video" [routerLink]="['/playground', 'videos', video.uuid]">
+				<span class="video-thumbnail" [class]="'category-' + video.category">
+					@if (videoThumbnailUrl(video); as url) {
+					<img [src]="url" alt="" loading="lazy" />
+					}
+					<span class="video-play">
+						<fa-icon [icon]="faPlay"></fa-icon>
+					</span>
+					@if (video.duration) {
+					<span class="video-duration">{{ videoDuration(video) }}</span>
+					}
+				</span>
+				<span class="video-title">{{ video.title }}</span>
+			</a>
+			}
+		</div>
+		}
+
+		<div class="puzzles">
+			<span class="puzzles-icon">
+				<fa-icon [icon]="faPuzzlePiece"></fa-icon>
+			</span>
+			<span class="puzzles-title">{{ locale.puzzlesTitle }}</span>
+			<span class="puzzles-text">{{ locale.puzzlesText }}</span>
+			<span class="puzzles-soon">
+				<fa-icon [icon]="faLock"></fa-icon>
+				{{ locale.comingSoon }}
+			</span>
+		</div>
+	</div>
+</section>

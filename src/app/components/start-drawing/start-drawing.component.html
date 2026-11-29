@@ -1,0 +1,20 @@
+<section class="section drawing" aria-labelledby="drawing-title">
+	<div class="drawing-art">
+		<img
+			src="/assets/images/drawings/sloths.jpg"
+			[alt]="locale.drawingImageAlt"
+			loading="lazy"
+		/>
+	</div>
+
+	<div class="drawing-text">
+		<span class="drawing-badge">{{ miscLocale.drawing }}</span>
+		<h2 id="drawing-title" class="drawing-title">{{ locale.drawingTitle }}</h2>
+		<p class="drawing-description">{{ locale.drawingText }}</p>
+
+		<div class="drawing-actions">
+			<a class="drawing-button" routerLink="/drawing">{{ locale.drawingButton }}</a>
+			<span class="drawing-price">{{ priceText }}</span>
+		</div>
+	</div>
+</section>
