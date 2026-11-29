@@ -34,6 +34,10 @@ export class RoutingService {
 		this.router.navigate(["drawings"])
 	}
 
+	navigateToPlaygroundPage() {
+		this.router.navigate(["playground"])
+	}
+
 	navigateToUserPage() {
 		this.router.navigate(["user"])
 	}

@@ -1,0 +1,45 @@
+<div class="container slide-up-in">
+	<section class="top-row">
+		<div class="hero">
+			<h1 class="hero-title">{{ locale.title }}</h1>
+			<p class="hero-subtitle">{{ locale.subtitle }}</p>
+		</div>
+
+		<div class="coins-card">
+			@if (dataService.dav.isLoggedIn) {
+			<div class="coins-row">
+				<fa-icon class="coins-icon" [icon]="faCoins"></fa-icon>
+				<div>
+					<div class="coins-value">{{ coins == null ? "–" : coinsText }}</div>
+					<div class="coins-label">{{ locale.coinsLabel }}</div>
+				</div>
+			</div>
+			} @else {
+			<fa-icon class="coins-icon" [icon]="faCoins"></fa-icon>
+			<p class="coins-login-text">{{ locale.loginForCoins }}</p>
+			<dav-button tonal (click)="navigateToUserPage()">
+				{{ locale.login }}
+			</dav-button>
+			}
+		</div>
+	</section>
+
+	<section class="areas-section" aria-labelledby="areas-title">
+		<h2 id="areas-title" class="section-title">{{ locale.areasTitle }}</h2>
+
+		<div class="areas">
+			@for (area of areas; track area.key) {
+			<div class="area" [class]="'area-' + area.key">
+				<span class="area-icon">
+					<fa-icon [icon]="area.icon"></fa-icon>
+				</span>
+				<span class="area-title">{{ area.title }}</span>
+				<span class="area-status">
+					<fa-icon [icon]="faLock"></fa-icon>
+					{{ locale.comingSoon }}
+				</span>
+			</div>
+			}
+		</div>
+	</section>
+</div>

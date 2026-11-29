@@ -15,6 +15,7 @@ import {
 	faCalendarDays,
 	faComments,
 	faCubes,
+	faGamepad,
 	faGem,
 	faGlobe,
 	faHouse,
@@ -58,6 +59,7 @@ export class AppComponent {
 	faHouse = faHouse
 	faCubes = faCubes
 	faGem = faGem
+	faGamepad = faGamepad
 	faCalendarDays = faCalendarDays
 	faPalette = faPalette
 	faComments = faComments
@@ -75,6 +77,7 @@ export class AppComponent {
 	jewelryTabActive: boolean = false
 	eventsTabActive: boolean = false
 	drawingTabActive: boolean = false
+	playgroundTabActive: boolean = false
 	userButtonSelected: boolean = false
 	chatsButtonSelected: boolean = false
 
@@ -98,6 +101,7 @@ export class AppComponent {
 				this.jewelryTabActive = url == "/jewelry"
 				this.eventsTabActive = url == "/events"
 				this.drawingTabActive = url == "/drawing" || url == "/drawings"
+				this.playgroundTabActive = url == "/playground"
 				this.userButtonSelected = url == "/user" || url.startsWith("/user/")
 				this.chatsButtonSelected = url == "/chats" || url.startsWith("/chats/")
 
@@ -186,6 +190,10 @@ export class AppComponent {
 
 	navigateToDrawingPage() {
 		this.routingService.navigateToDrawingPage()
+	}
+
+	navigateToPlaygroundPage() {
+		this.routingService.navigateToPlaygroundPage()
 	}
 
 	navigateToStartPage() {

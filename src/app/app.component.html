@@ -46,6 +46,13 @@
 			>
 				{{ locale.drawing }}
 			</dav-tab-bar-item>
+
+			<dav-tab-bar-item
+				[active]="playgroundTabActive"
+				(click)="navigateToPlaygroundPage()"
+			>
+				{{ locale.playground }}
+			</dav-tab-bar-item>
 		</dav-tab-bar>
 	</div>
 	}
@@ -176,6 +183,14 @@
 		>
 			<fa-icon slot="icon" [icon]="faPalette"></fa-icon>
 			<p slot="label">{{ locale.drawingShort }}</p>
+		</dav-navigation-bar-item>
+
+		<dav-navigation-bar-item
+			[active]="playgroundTabActive"
+			(click)="navigateToPlaygroundPage()"
+		>
+			<fa-icon slot="icon" [icon]="faGamepad"></fa-icon>
+			<p slot="label">{{ locale.playground }}</p>
 		</dav-navigation-bar-item>
 	</dav-navigation-bar>
 </div>

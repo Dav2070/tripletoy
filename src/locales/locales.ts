@@ -9,6 +9,7 @@ const enDefaults = {
 		events: "Events",
 		drawing: "Drawing to toy",
 		drawingShort: "Drawing",
+		playground: "Playground",
 		sell: "Sell a toy",
 		account: "Account",
 		messages: "Messages",
@@ -322,6 +323,18 @@ const enDefaults = {
 		today: "Today",
 		yesterday: "Yesterday"
 	},
+	playgroundPage: {
+		title: "Playground",
+		subtitle: "Watch videos, solve puzzles and collect coins along the way.",
+		coinsLabel: "Coins collected",
+		loginForCoins: "Log in to collect coins",
+		login: "Log in",
+		areasTitle: "What would you like to do?",
+		videos: "Videos",
+		puzzles: "Puzzles",
+		quiz: "Quiz",
+		comingSoon: "Coming soon"
+	},
 	notFoundPage: {
 		message: "This page does not exist",
 		home: "Go to start page"
@@ -344,6 +357,7 @@ const deDefaults: typeof enDefaults = {
 		events: "Events",
 		drawing: "Zeichnung zu Spielzeug",
 		drawingShort: "Zeichnung",
+		playground: "Spielplatz",
 		sell: "Spielzeug verkaufen",
 		account: "Konto",
 		messages: "Nachrichten",
@@ -658,6 +672,18 @@ const deDefaults: typeof enDefaults = {
 		today: "Heute",
 		yesterday: "Gestern"
 	},
+	playgroundPage: {
+		title: "Spielplatz",
+		subtitle: "Schau Videos, löse Rätsel und sammle dabei Coins.",
+		coinsLabel: "Coins gesammelt",
+		loginForCoins: "Melde dich an, um Coins zu sammeln",
+		login: "Anmelden",
+		areasTitle: "Was möchtest du machen?",
+		videos: "Videos",
+		puzzles: "Rätsel",
+		quiz: "Quiz",
+		comingSoon: "Bald verfügbar"
+	},
 	notFoundPage: {
 		message: "Diese Seite existiert nicht",
 		home: "Zur Startseite"
@@ -682,6 +708,7 @@ const faDefaults: typeof enDefaults = {
 		events: "رویدادها",
 		drawing: "از نقاشی تا اسباب‌بازی",
 		drawingShort: "نقاشی",
+		playground: "زمین بازی",
 		sell: "فروش اسباب‌بازی",
 		account: "حساب کاربری",
 		messages: "پیام‌ها",
@@ -991,6 +1018,18 @@ const faDefaults: typeof enDefaults = {
 		sendError: "پیام ارسال نشد. لطفاً دوباره تلاش کنید.",
 		today: "امروز",
 		yesterday: "دیروز"
+	},
+	playgroundPage: {
+		title: "زمین بازی",
+		subtitle: "ویدیو ببین، معما حل کن و در این میان سکه جمع کن.",
+		coinsLabel: "سکه‌های جمع‌شده",
+		loginForCoins: "برای جمع کردن سکه وارد شو",
+		login: "ورود",
+		areasTitle: "دوست داری چه کار کنی؟",
+		videos: "ویدیوها",
+		puzzles: "معماها",
+		quiz: "کوییز",
+		comingSoon: "به‌زودی"
 	},
 	notFoundPage: {
 		message: "این صفحه وجود ندارد",
