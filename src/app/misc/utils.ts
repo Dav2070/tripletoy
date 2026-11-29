@@ -24,6 +24,23 @@ export function getDrawingUrl(drawing: { url: string }): string {
 	return getAbsoluteApiUrl(drawing.url)
 }
 
+/** Returns the absolute url of a video file or a video thumbnail, null if there is none */
+export function getVideoFileUrl(url: string | null): string | null {
+	return url == null ? null : getAbsoluteApiUrl(url)
+}
+
+/** Formats a duration in seconds like 4:05 or 1:02:03 */
+export function formatDuration(seconds: number | null): string {
+	if (seconds == null) return ""
+
+	const h = Math.floor(seconds / 3600)
+	const m = Math.floor((seconds % 3600) / 60)
+	const s = Math.floor(seconds % 60)
+	const pad = (n: number) => n.toString().padStart(2, "0")
+
+	return h > 0 ? `${h}:${pad(m)}:${pad(s)}` : `${m}:${pad(s)}`
+}
+
 /** Converts a price input like "12,50" to cents, returns null if invalid */
 export function parsePriceToCents(value: string): number | null {
 	const price = Number(normalizeDigits(value.trim()).replace(",", "."))

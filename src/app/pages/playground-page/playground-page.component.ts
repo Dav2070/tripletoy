@@ -4,8 +4,10 @@ import {
 	ChangeDetectionStrategy,
 	OnInit
 } from "@angular/core"
+import { RouterLink } from "@angular/router"
 import { FaIconComponent } from "@fortawesome/angular-fontawesome"
 import {
+	faArrowRight,
 	faCirclePlay,
 	faCoins,
 	faLock,
@@ -22,6 +24,8 @@ interface PlaygroundArea {
 	key: string
 	title: string
 	icon: IconDefinition
+	/** The page of the area, not set while it is not available yet */
+	link?: string
 }
 
 /** The playground with videos, puzzles and more for kids, they collect coins there */
@@ -29,18 +33,24 @@ interface PlaygroundArea {
 	templateUrl: "./playground-page.component.html",
 	styleUrl: "./playground-page.component.scss",
 	changeDetection: ChangeDetectionStrategy.Eager,
-	imports: [FaIconComponent],
+	imports: [RouterLink, FaIconComponent],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class PlaygroundPageComponent implements OnInit {
 	locale = this.localizationService.locale.playgroundPage
 	faCoins = faCoins
 	faLock = faLock
+	faArrowRight = faArrowRight
 	/** The coins of the logged in user, null until they are loaded */
 	coins: number | null = null
-	/** The areas of the playground, none of them is available yet */
+	/** The areas of the playground */
 	areas: PlaygroundArea[] = [
-		{ key: "videos", title: this.locale.videos, icon: faCirclePlay },
+		{
+			key: "videos",
+			title: this.locale.videos,
+			icon: faCirclePlay,
+			link: "/playground/videos"
+		},
 		{ key: "puzzles", title: this.locale.puzzles, icon: faPuzzlePiece },
 		{ key: "quiz", title: this.locale.quiz, icon: faQuestion }
 	]

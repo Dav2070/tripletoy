@@ -23,6 +23,13 @@ const enDefaults = {
 			PRODUCT: "Our product",
 			JEWELRY: "Jewelry",
 			DRAWING: "Toy from a drawing"
+		},
+		videoCategories: {
+			CRAFTS: "Crafts",
+			ANIMALS: "Animals",
+			STORIES: "Stories",
+			LEARNING: "Learning",
+			FUNNY: "Funny"
 		}
 	},
 	startPage: {
@@ -254,6 +261,7 @@ const enDefaults = {
 		editProfile: "Edit profile",
 		messages: "Messages",
 		manageEvents: "Manage events",
+		manageVideos: "Manage videos",
 		adminTitle: "Admin",
 		addProduct: "Add a product",
 		addJewelry: "Add jewelry",
@@ -333,7 +341,61 @@ const enDefaults = {
 		videos: "Videos",
 		puzzles: "Puzzles",
 		quiz: "Quiz",
-		comingSoon: "Coming soon"
+		comingSoon: "Coming soon",
+		open: "Open"
+	},
+	videosPage: {
+		title: "Videos",
+		subtitle: "Funny and exciting videos for you.",
+		back: "Playground",
+		all: "All",
+		new: "New",
+		noVideos: "There are no videos yet.",
+		noVideosInCategory: "There are no videos in this category yet."
+	},
+	videoPage: {
+		back: "All videos",
+		notFound: "This video does not exist.",
+		draft: "Draft, only visible for admins",
+		upNext: "Up next",
+		done: "Well done!",
+		nextVideo: "Next video",
+		replay: "Watch again"
+	},
+	videosManagePage: {
+		title: "Manage videos",
+		adminOnly: "Only admins can manage videos.",
+		loginRequired: "Please log in to manage videos.",
+		newVideo: "New video",
+		editVideo: "Edit video",
+		selectFile: "Select a video",
+		replaceFile: "Select another video",
+		fileHint: "MP4, MOV or WebM, max. 1 GB",
+		fileRequired: "Please select a video.",
+		fileInvalid: "The video must be an MP4, MOV or WebM file.",
+		fileTooLarge: "The video is too large (max. 1 GB).",
+		titleLabel: "Title",
+		descriptionLabel: "Description (optional)",
+		thumbnailLabel: "Thumbnail",
+		thumbnailAuto: "Created from the video",
+		thumbnailOwn: "Own image",
+		uploading: "Uploading the video … {0} %",
+		saveDraft: "Save as draft",
+		publish: "Publish",
+		cancel: "Cancel",
+		listTitle: "All videos",
+		noVideos: "There are no videos yet.",
+		statusDraft: "Draft",
+		statusPublished: "Published",
+		noFile: "No video file",
+		edit: "Edit",
+		delete: "Delete",
+		confirmDelete: "Really delete?",
+		confirmYes: "Yes, delete",
+		titleRequired: "Please enter a title with at most 100 characters",
+		descriptionTooLong: "The description must not exceed 2000 characters",
+		error: "The video could not be saved. Please try again.",
+		uploadError: "The video could not be uploaded. It was saved as a draft, please try again."
 	},
 	notFoundPage: {
 		message: "This page does not exist",
@@ -371,6 +433,13 @@ const deDefaults: typeof enDefaults = {
 			PRODUCT: "Unser Produkt",
 			JEWELRY: "Schmuck",
 			DRAWING: "Spielzeug aus Zeichnung"
+		},
+		videoCategories: {
+			CRAFTS: "Basteln",
+			ANIMALS: "Tiere",
+			STORIES: "Geschichten",
+			LEARNING: "Lernen",
+			FUNNY: "Lustiges"
 		}
 	},
 	startPage: {
@@ -603,6 +672,7 @@ const deDefaults: typeof enDefaults = {
 		editProfile: "Profil bearbeiten",
 		messages: "Nachrichten",
 		manageEvents: "Events verwalten",
+		manageVideos: "Videos verwalten",
 		adminTitle: "Admin",
 		addProduct: "Produkt hinzufügen",
 		addJewelry: "Schmuck hinzufügen",
@@ -682,7 +752,61 @@ const deDefaults: typeof enDefaults = {
 		videos: "Videos",
 		puzzles: "Rätsel",
 		quiz: "Quiz",
-		comingSoon: "Bald verfügbar"
+		comingSoon: "Bald verfügbar",
+		open: "Öffnen"
+	},
+	videosPage: {
+		title: "Videos",
+		subtitle: "Lustige und spannende Videos für dich.",
+		back: "Spielplatz",
+		all: "Alle",
+		new: "Neu",
+		noVideos: "Hier gibt es noch keine Videos.",
+		noVideosInCategory: "In dieser Kategorie gibt es noch keine Videos."
+	},
+	videoPage: {
+		back: "Alle Videos",
+		notFound: "Dieses Video gibt es nicht.",
+		draft: "Entwurf, nur für Admins sichtbar",
+		upNext: "Als Nächstes",
+		done: "Geschafft!",
+		nextVideo: "Nächstes Video",
+		replay: "Nochmal schauen"
+	},
+	videosManagePage: {
+		title: "Videos verwalten",
+		adminOnly: "Nur Admins können Videos verwalten.",
+		loginRequired: "Bitte melde dich an, um Videos zu verwalten.",
+		newVideo: "Neues Video",
+		editVideo: "Video bearbeiten",
+		selectFile: "Video auswählen",
+		replaceFile: "Anderes Video auswählen",
+		fileHint: "MP4, MOV oder WebM, max. 1 GB",
+		fileRequired: "Bitte wähle ein Video aus.",
+		fileInvalid: "Das Video muss eine MP4-, MOV- oder WebM-Datei sein.",
+		fileTooLarge: "Das Video ist zu groß (max. 1 GB).",
+		titleLabel: "Titel",
+		descriptionLabel: "Beschreibung (optional)",
+		thumbnailLabel: "Vorschaubild",
+		thumbnailAuto: "Aus dem Video erstellt",
+		thumbnailOwn: "Eigenes Bild",
+		uploading: "Video wird hochgeladen … {0} %",
+		saveDraft: "Als Entwurf speichern",
+		publish: "Veröffentlichen",
+		cancel: "Abbrechen",
+		listTitle: "Alle Videos",
+		noVideos: "Es gibt noch keine Videos.",
+		statusDraft: "Entwurf",
+		statusPublished: "Veröffentlicht",
+		noFile: "Keine Videodatei",
+		edit: "Bearbeiten",
+		delete: "Löschen",
+		confirmDelete: "Wirklich löschen?",
+		confirmYes: "Ja, löschen",
+		titleRequired: "Bitte gib einen Titel mit höchstens 100 Zeichen ein",
+		descriptionTooLong: "Die Beschreibung darf höchstens 2000 Zeichen lang sein",
+		error: "Das Video konnte nicht gespeichert werden. Bitte versuche es erneut.",
+		uploadError: "Das Video konnte nicht hochgeladen werden. Es wurde als Entwurf gespeichert, bitte versuche es erneut."
 	},
 	notFoundPage: {
 		message: "Diese Seite existiert nicht",
@@ -722,6 +846,13 @@ const faDefaults: typeof enDefaults = {
 			PRODUCT: "محصول ما",
 			JEWELRY: "زیورآلات",
 			DRAWING: "اسباب‌بازی از روی نقاشی"
+		},
+		videoCategories: {
+			CRAFTS: "کاردستی",
+			ANIMALS: "حیوانات",
+			STORIES: "داستان‌ها",
+			LEARNING: "یادگیری",
+			FUNNY: "خنده‌دار"
 		}
 	},
 	startPage: {
@@ -950,6 +1081,7 @@ const faDefaults: typeof enDefaults = {
 		editProfile: "ویرایش نمایه",
 		messages: "پیام‌ها",
 		manageEvents: "مدیریت رویدادها",
+		manageVideos: "مدیریت ویدیوها",
 		adminTitle: "مدیر",
 		addProduct: "افزودن محصول",
 		addJewelry: "افزودن زیورآلات",
@@ -1029,7 +1161,61 @@ const faDefaults: typeof enDefaults = {
 		videos: "ویدیوها",
 		puzzles: "معماها",
 		quiz: "کوییز",
-		comingSoon: "به‌زودی"
+		comingSoon: "به‌زودی",
+		open: "باز کن"
+	},
+	videosPage: {
+		title: "ویدیوها",
+		subtitle: "ویدیوهای بامزه و هیجان‌انگیز برای تو.",
+		back: "زمین بازی",
+		all: "همه",
+		new: "جدید",
+		noVideos: "هنوز ویدیویی وجود ندارد.",
+		noVideosInCategory: "هنوز ویدیویی در این دسته وجود ندارد."
+	},
+	videoPage: {
+		back: "همهٔ ویدیوها",
+		notFound: "این ویدیو وجود ندارد.",
+		draft: "پیش‌نویس، فقط برای مدیران قابل مشاهده است",
+		upNext: "ویدیوی بعدی",
+		done: "آفرین!",
+		nextVideo: "ویدیوی بعدی",
+		replay: "دوباره تماشا کن"
+	},
+	videosManagePage: {
+		title: "مدیریت ویدیوها",
+		adminOnly: "فقط مدیران می‌توانند ویدیوها را مدیریت کنند.",
+		loginRequired: "لطفاً برای مدیریت ویدیوها وارد شوید.",
+		newVideo: "ویدیوی جدید",
+		editVideo: "ویرایش ویدیو",
+		selectFile: "انتخاب ویدیو",
+		replaceFile: "انتخاب ویدیوی دیگر",
+		fileHint: "MP4، MOV یا WebM، حداکثر ۱ گیگابایت",
+		fileRequired: "لطفاً یک ویدیو انتخاب کنید.",
+		fileInvalid: "ویدیو باید فایل MP4، MOV یا WebM باشد.",
+		fileTooLarge: "ویدیو خیلی بزرگ است (حداکثر ۱ گیگابایت).",
+		titleLabel: "عنوان",
+		descriptionLabel: "توضیحات (اختیاری)",
+		thumbnailLabel: "تصویر پیش‌نمایش",
+		thumbnailAuto: "ساخته‌شده از ویدیو",
+		thumbnailOwn: "تصویر دلخواه",
+		uploading: "در حال بارگذاری ویدیو … {0}٪",
+		saveDraft: "ذخیره به‌عنوان پیش‌نویس",
+		publish: "انتشار",
+		cancel: "انصراف",
+		listTitle: "همهٔ ویدیوها",
+		noVideos: "هنوز ویدیویی وجود ندارد.",
+		statusDraft: "پیش‌نویس",
+		statusPublished: "منتشرشده",
+		noFile: "بدون فایل ویدیو",
+		edit: "ویرایش",
+		delete: "حذف",
+		confirmDelete: "واقعاً حذف شود؟",
+		confirmYes: "بله، حذف شود",
+		titleRequired: "لطفاً عنوانی با حداکثر ۱۰۰ نویسه وارد کنید",
+		descriptionTooLong: "توضیحات نباید بیشتر از ۲۰۰۰ نویسه باشد",
+		error: "ویدیو ذخیره نشد. لطفاً دوباره تلاش کنید.",
+		uploadError: "ویدیو بارگذاری نشد. به‌عنوان پیش‌نویس ذخیره شد، لطفاً دوباره تلاش کنید."
 	},
 	notFoundPage: {
 		message: "این صفحه وجود ندارد",

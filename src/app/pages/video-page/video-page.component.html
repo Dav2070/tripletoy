@@ -1,0 +1,86 @@
+<div class="container slide-up-in">
+	<a class="back-link" routerLink="/playground/videos">
+		<fa-icon class="back-arrow" [icon]="faArrowLeft"></fa-icon>
+		{{ locale.back }}
+	</a>
+
+	@if (loading) {
+	} @else if (video == null || videoUrl == null) {
+	<p class="info">{{ locale.notFound }}</p>
+	} @else {
+	<div class="layout">
+		<div class="main">
+			<div class="player-frame">
+				<video
+					#player
+					class="player"
+					controls
+					playsinline
+					preload="metadata"
+					[src]="videoUrl"
+					[attr.poster]="posterUrl"
+					(ended)="done = true"
+					(play)="done = false"
+				></video>
+
+				@if (done) {
+				<div class="done">
+					<span class="done-icon">
+						<fa-icon [icon]="faCheck"></fa-icon>
+					</span>
+					<p class="done-title">{{ locale.done }}</p>
+					<div class="done-buttons">
+						@if (nextVideo) {
+						<a
+							class="done-button primary"
+							[routerLink]="['/playground', 'videos', nextVideo.uuid]"
+						>
+							{{ locale.nextVideo }}
+						</a>
+						}
+						<button type="button" class="done-button" (click)="replay()">
+							{{ locale.replay }}
+						</button>
+					</div>
+				</div>
+				}
+			</div>
+
+			<div class="details">
+				@if (video.status == "DRAFT") {
+				<p class="draft">{{ locale.draft }}</p>
+				}
+				<span class="category">{{ categoryNames[video.category] }}</span>
+				<h1 class="title">{{ video.title }}</h1>
+				@if (video.description) {
+				<p class="description">{{ video.description }}</p>
+				}
+			</div>
+		</div>
+
+		@if (upNext.length > 0) {
+		<aside class="up-next" aria-labelledby="up-next-title">
+			<h2 id="up-next-title" class="up-next-title">{{ locale.upNext }}</h2>
+
+			@for (next of upNext; track next.uuid) {
+			<a class="next" [routerLink]="['/playground', 'videos', next.uuid]">
+				<span class="next-thumbnail" [class]="'category-' + next.category">
+					@if (thumbnailUrl(next); as url) {
+					<img [src]="url" alt="" loading="lazy" />
+					} @else {
+					<fa-icon [icon]="faPlay"></fa-icon>
+					}
+				</span>
+				<span class="next-info">
+					<span class="next-title">{{ next.title }}</span>
+					@if (next.duration) {
+					<span class="next-duration">{{ duration(next) }}</span>
+					}
+				</span>
+			</a>
+			}
+		</aside>
+		}
+	</div>
+	}
+</div>

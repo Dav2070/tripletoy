@@ -29,6 +29,22 @@
 
 		<div class="areas">
 			@for (area of areas; track area.key) {
+			@if (area.link) {
+			<a
+				class="area available"
+				[class]="'area-' + area.key"
+				[routerLink]="area.link"
+			>
+				<span class="area-icon">
+					<fa-icon [icon]="area.icon"></fa-icon>
+				</span>
+				<span class="area-title">{{ area.title }}</span>
+				<span class="area-status">
+					{{ locale.open }}
+					<fa-icon class="forward-arrow" [icon]="faArrowRight"></fa-icon>
+				</span>
+			</a>
+			} @else {
 			<div class="area" [class]="'area-' + area.key">
 				<span class="area-icon">
 					<fa-icon [icon]="area.icon"></fa-icon>
@@ -39,6 +55,7 @@
 					{{ locale.comingSoon }}
 				</span>
 			</div>
+			}
 			}
 		</div>
 	</section>

@@ -106,6 +106,44 @@ export interface KidsEvent {
 
 export type KidsEventInput = Omit<KidsEvent, "uuid" | "distance">
 
+export type VideoCategory = "CRAFTS" | "ANIMALS" | "STORIES" | "LEARNING" | "FUNNY"
+
+export const videoCategories: VideoCategory[] = [
+	"CRAFTS",
+	"ANIMALS",
+	"STORIES",
+	"LEARNING",
+	"FUNNY"
+]
+
+/** DRAFT is only visible for the admins, PUBLISHED for everyone */
+export type VideoStatus = "DRAFT" | "PUBLISHED"
+
+/** A video for kids on the playground */
+export interface Video {
+	uuid: string
+	title: string
+	description: string | null
+	category: VideoCategory
+	status: VideoStatus
+	/** Length in seconds */
+	duration: number | null
+	/** Null until the file was uploaded, a path on the API server for local videos */
+	url: string | null
+	thumbnailUrl: string | null
+	publishedAt: string | null
+	createdAt: string
+	updatedAt: string
+}
+
+export interface VideoInput {
+	title: string
+	description: string | null
+	category: VideoCategory
+	status: VideoStatus
+	duration: number | null
+}
+
 /** A position on the map */
 export interface Position {
 	latitude: number

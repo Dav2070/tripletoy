@@ -7,6 +7,9 @@ import { EventsManagePageComponent } from "./pages/events-manage-page/events-man
 import { DrawingPageComponent } from "./pages/drawing-page/drawing-page.component"
 import { DrawingsPageComponent } from "./pages/drawings-page/drawings-page.component"
 import { PlaygroundPageComponent } from "./pages/playground-page/playground-page.component"
+import { VideosPageComponent } from "./pages/videos-page/videos-page.component"
+import { VideoPageComponent } from "./pages/video-page/video-page.component"
+import { VideosManagePageComponent } from "./pages/videos-manage-page/videos-manage-page.component"
 import { ToyPageComponent } from "./pages/toy-page/toy-page.component"
 import { NewToyPageComponent } from "./pages/new-toy-page/new-toy-page.component"
 import { ProfileEditPageComponent } from "./pages/profile-edit-page/profile-edit-page.component"
@@ -21,9 +24,12 @@ export const routes: Routes = [
 	{ path: "jewelry", component: JewelryPageComponent },
 	{ path: "events", component: EventsPageComponent },
 	{ path: "user/events", component: EventsManagePageComponent },
+	{ path: "user/videos", component: VideosManagePageComponent },
 	{ path: "drawing", component: DrawingPageComponent },
 	{ path: "drawings", component: DrawingsPageComponent },
 	{ path: "playground", component: PlaygroundPageComponent },
+	{ path: "playground/videos", component: VideosPageComponent },
+	{ path: "playground/videos/:uuid", component: VideoPageComponent },
 	{ path: "toy/new", component: NewToyPageComponent },
 	{ path: "toy/:uuid/edit", component: NewToyPageComponent },
 	{ path: "toy/:uuid", component: ToyPageComponent },

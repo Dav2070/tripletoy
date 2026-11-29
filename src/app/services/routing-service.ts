@@ -38,6 +38,18 @@ export class RoutingService {
 		this.router.navigate(["playground"])
 	}
 
+	navigateToVideosPage() {
+		this.router.navigate(["playground", "videos"])
+	}
+
+	navigateToVideoPage(uuid: string) {
+		this.router.navigate(["playground", "videos", uuid])
+	}
+
+	navigateToManageVideosPage() {
+		this.router.navigate(["user", "videos"])
+	}
+
 	navigateToUserPage() {
 		this.router.navigate(["user"])
 	}

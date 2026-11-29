@@ -1,0 +1,217 @@
+<div class="container slide-up-in">
+	<dav-header size="lg" alignment="start">{{ locale.title }}</dav-header>
+
+	@if (loading) {
+	} @else if (!dataService.dav.isLoggedIn) {
+	<p class="info">{{ locale.loginRequired }}</p>
+
+	<dav-button tonal (click)="navigateToUserPage()">
+		{{ userLocale.login }}
+	</dav-button>
+	} @else if (!isAdmin) {
+	<p class="info">{{ locale.adminOnly }}</p>
+	} @else {
+	<div class="layout">
+		<div class="form toy-box">
+			<h2 class="form-title">
+				{{ editVideo ? locale.editVideo : locale.newVideo }}
+			</h2>
+
+			<input
+				#fileInput
+				type="file"
+				hidden
+				[accept]="videoTypes"
+				(change)="fileSelected($event)"
+			/>
+
+			<button
+				type="button"
+				class="file-drop"
+				[disabled]="saving"
+				(click)="fileInput.click()"
+			>
+				<fa-icon class="file-icon" [icon]="faFilm"></fa-icon>
+				@if (file) {
+				<span class="file-name">{{ file.name }}</span>
+				<span class="file-hint">{{ locale.replaceFile }}</span>
+				} @else if (editVideo?.url) {
+				<span class="file-name">{{ locale.replaceFile }}</span>
+				<span class="file-hint">{{ locale.fileHint }}</span>
+				} @else {
+				<span class="file-name">{{ locale.selectFile }}</span>
+				<span class="file-hint">{{ locale.fileHint }}</span>
+				}
+			</button>
+
+			@if (errors.file) {
+			<p class="error">{{ errors.file }}</p>
+			}
+
+			@if (uploadProgress != null) {
+			<div class="progress">
+				<div class="progress-text">{{ uploadingText }}</div>
+				<div
+					class="progress-bar"
+					role="progressbar"
+					aria-valuemin="0"
+					aria-valuemax="100"
+					[attr.aria-valuenow]="uploadProgress"
+				>
+					<div class="progress-fill" [style.width.%]="uploadProgress"></div>
+				</div>
+			</div>
+			}
+
+			<dav-textfield
+				[label]="locale.titleLabel"
+				[value]="form.title"
+				[errorMessage]="errors.title ?? ''"
+				(change)="change('title', $event)"
+			></dav-textfield>
+
+			<dav-textarea
+				[label]="locale.descriptionLabel"
+				[value]="form.description"
+				[errorMessage]="errors.description ?? ''"
+				(change)="change('description', $event)"
+			></dav-textarea>
+
+			<dav-dropdown
+				[label]="miscLocale.categoryLabel"
+				[options]="categoryOptions"
+				[selectedKey]="form.category"
+				[width]="260"
+				(change)="categoryChange($event)"
+			></dav-dropdown>
+
+			<div class="thumbnail-section">
+				<span class="label">{{ locale.thumbnailLabel }}</span>
+
+				<div class="thumbnail-row">
+					<div class="thumbnail-preview">
+						@if (thumbnailUrl) {
+						<img [src]="thumbnailUrl" alt="" />
+						} @else {
+						<fa-icon [icon]="faPlay"></fa-icon>
+						}
+					</div>
+
+					<div class="thumbnail-actions">
+						@if (thumbnail && !ownThumbnail) {
+						<span class="file-hint">{{ locale.thumbnailAuto }}</span>
+						}
+
+						<input
+							#thumbnailInput
+							type="file"
+							hidden
+							[accept]="imageTypes"
+							(change)="thumbnailSelected($event)"
+						/>
+
+						<dav-button
+							tonal
+							[disabled]="saving"
+							(click)="thumbnailInput.click()"
+						>
+							{{ locale.thumbnailOwn }}
+						</dav-button>
+					</div>
+				</div>
+			</div>
+
+			@if (errors.general) {
+			<p class="error">{{ errors.general }}</p>
+			}
+
+			<div class="buttons">
+				<dav-button
+					[disabled]="saving || readingFile"
+					(click)="submit('PUBLISHED')"
+				>
+					{{ locale.publish }}
+				</dav-button>
+
+				<dav-button
+					tonal
+					[disabled]="saving || readingFile"
+					(click)="submit('DRAFT')"
+				>
+					{{ locale.saveDraft }}
+				</dav-button>
+
+				@if (editVideo) {
+				<dav-button tonal [disabled]="saving" (click)="resetForm()">
+					{{ locale.cancel }}
+				</dav-button>
+				}
+			</div>
+		</div>
+
+		<section class="list" aria-labelledby="list-title">
+			<h2 id="list-title" class="form-title">{{ locale.listTitle }}</h2>
+
+			@if (videos.length == 0) {
+			<p class="info">{{ locale.noVideos }}</p>
+			} @else {
+			@for (video of videos; track video.uuid) {
+			<div class="video toy-box">
+				<div class="video-thumbnail">
+					@if (videoThumbnailUrl(video); as url) {
+					<img [src]="url" alt="" loading="lazy" />
+					} @else {
+					<fa-icon [icon]="faPlay"></fa-icon>
+					}
+				</div>
+
+				<div class="video-info">
+					<h3 class="video-title">{{ video.title }}</h3>
+					<p class="video-meta">{{ videoMeta(video) }}</p>
+					<div class="badges">
+						<span
+							class="status"
+							[class.published]="video.status == 'PUBLISHED'"
+						>
+							{{
+								video.status == "PUBLISHED"
+									? locale.statusPublished
+									: locale.statusDraft
+							}}
+						</span>
+						@if (!video.url) {
+						<span class="status">{{ locale.noFile }}</span>
+						}
+					</div>
+				</div>
+
+				<div class="buttons video-buttons">
+					@if (confirmDeleteUuid == video.uuid) {
+					<span class="confirm">{{ locale.confirmDelete }}</span>
+					<dav-button color="secondary" (click)="delete(video)">
+						{{ locale.confirmYes }}
+					</dav-button>
+					<dav-button tonal (click)="confirmDeleteUuid = null">
+						{{ locale.cancel }}
+					</dav-button>
+					} @else {
+					<dav-button tonal [disabled]="saving" (click)="edit(video)">
+						{{ locale.edit }}
+					</dav-button>
+					<dav-button
+						color="secondary"
+						tonal
+						[disabled]="saving"
+						(click)="confirmDeleteUuid = video.uuid"
+					>
+						{{ locale.delete }}
+					</dav-button>
+					}
+				</div>
+			</div>
+			}
+			}
+		</section>
+	</div>
+	}
+</div>

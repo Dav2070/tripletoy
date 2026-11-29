@@ -101,7 +101,8 @@ export class AppComponent {
 				this.jewelryTabActive = url == "/jewelry"
 				this.eventsTabActive = url == "/events"
 				this.drawingTabActive = url == "/drawing" || url == "/drawings"
-				this.playgroundTabActive = url == "/playground"
+				this.playgroundTabActive =
+					url == "/playground" || url.startsWith("/playground/")
 				this.userButtonSelected = url == "/user" || url.startsWith("/user/")
 				this.chatsButtonSelected = url == "/chats" || url.startsWith("/chats/")
 

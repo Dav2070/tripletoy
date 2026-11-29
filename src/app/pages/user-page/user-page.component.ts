@@ -175,6 +175,10 @@ export class UserPageComponent {
 		this.routingService.navigateToManageEventsPage()
 	}
 
+	navigateToManageVideosPage() {
+		this.routingService.navigateToManageVideosPage()
+	}
+
 	navigateToChatsPage() {
 		this.routingService.navigateToChatsPage()
 	}

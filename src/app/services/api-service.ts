@@ -1,7 +1,7 @@
 import { Injectable } from "@angular/core"
 import { Apollo, gql } from "apollo-angular"
-import { HttpClient } from "@angular/common/http"
-import { firstValueFrom } from "rxjs"
+import { HttpClient, HttpEventType } from "@angular/common/http"
+import { filter, firstValueFrom, map, tap } from "rxjs"
 import { Dav } from "dav-js"
 import {
 	Address,
@@ -18,7 +18,10 @@ import {
 	ToyCategory,
 	ToyLocation,
 	ToyPhoto,
-	ToyStats
+	ToyStats,
+	Video,
+	VideoCategory,
+	VideoInput
 } from "src/app/misc/types"
 import { environment } from "src/environments/environment"
 
@@ -73,6 +76,20 @@ const eventFields = `
 	country
 	url
 	distance
+`
+
+const videoFields = `
+	uuid
+	title
+	description
+	category
+	status
+	duration
+	url
+	thumbnailUrl
+	publishedAt
+	createdAt
+	updatedAt
 `
 
 @Injectable({ providedIn: "root" })
@@ -603,6 +620,165 @@ export class ApiService {
 				`,
 				variables: { uuid }
 			})
+		)
+	}
+
+	/** Lists the published videos, the newest first, optionally only of one category */
+	async listVideos(category?: VideoCategory): Promise<Video[]> {
+		const result = await firstValueFrom(
+			this.apollo.query<{ listVideos: Video[] }>({
+				query: gql`
+					query ListVideos($category: VideoCategory) {
+						listVideos(category: $category) {
+							${videoFields}
+						}
+					}
+				`,
+				variables: { category },
+				fetchPolicy: "no-cache"
+			})
+		)
+
+		return result.data?.listVideos ?? []
+	}
+
+	/** Retrieves a published video, admins also get the drafts */
+	async retrieveVideo(uuid: string): Promise<Video | null> {
+		const result = await firstValueFrom(
+			this.apollo.query<{ retrieveVideo: Video | null }>({
+				query: gql`
+					query RetrieveVideo($uuid: String!) {
+						retrieveVideo(uuid: $uuid) {
+							${videoFields}
+						}
+					}
+				`,
+				variables: { uuid },
+				fetchPolicy: "no-cache"
+			})
+		)
+
+		return result.data?.retrieveVideo ?? null
+	}
+
+	/** Lists all videos including the drafts, only for admins */
+	async listAllVideos(): Promise<Video[]> {
+		const result = await firstValueFrom(
+			this.apollo.query<{ listAllVideos: Video[] }>({
+				query: gql`
+					query ListAllVideos {
+						listAllVideos {
+							${videoFields}
+						}
+					}
+				`,
+				fetchPolicy: "no-cache"
+			})
+		)
+
+		return result.data?.listAllVideos ?? []
+	}
+
+	/** Creates a video without a file, only for admins */
+	async createVideo(input: VideoInput): Promise<Video | null> {
+		const result = await firstValueFrom(
+			this.apollo.mutate<{ createVideo: Video }>({
+				mutation: gql`
+					mutation CreateVideo($input: VideoInput!) {
+						createVideo(input: $input) {
+							${videoFields}
+						}
+					}
+				`,
+				variables: { input }
+			})
+		)
+
+		return result.data?.createVideo ?? null
+	}
+
+	/** Updates a video, only for admins */
+	async updateVideo(uuid: string, input: VideoInput): Promise<Video | null> {
+		const result = await firstValueFrom(
+			this.apollo.mutate<{ updateVideo: Video }>({
+				mutation: gql`
+					mutation UpdateVideo($uuid: String!, $input: VideoInput!) {
+						updateVideo(uuid: $uuid, input: $input) {
+							${videoFields}
+						}
+					}
+				`,
+				variables: { uuid, input }
+			})
+		)
+
+		return result.data?.updateVideo ?? null
+	}
+
+	/** Deletes a video with its files, only for admins */
+	async deleteVideo(uuid: string): Promise<void> {
+		await firstValueFrom(
+			this.apollo.mutate<{ deleteVideo: boolean }>({
+				mutation: gql`
+					mutation DeleteVideo($uuid: String!) {
+						deleteVideo(uuid: $uuid)
+					}
+				`,
+				variables: { uuid }
+			})
+		)
+	}
+
+	/**
+	 * Uploads the file of a video and replaces the previous one, only for admins.
+	 * onProgress gets the uploaded share between 0 and 1.
+	 */
+	async uploadVideoFile(
+		uuid: string,
+		file: File,
+		onProgress?: (progress: number) => void
+	): Promise<{ uuid: string; url: string }> {
+		return await firstValueFrom(
+			this.http
+				.put<{ uuid: string; url: string }>(
+					`${environment.tripletoyApiUrl}/videos/${uuid}/file`,
+					file,
+					{
+						headers: {
+							"Content-Type": file.type,
+							Authorization: Dav.accessToken ?? ""
+						},
+						reportProgress: true,
+						observe: "events"
+					}
+				)
+				.pipe(
+					tap(event => {
+						if (event.type == HttpEventType.UploadProgress && event.total)
+							onProgress?.(event.loaded / event.total)
+					}),
+					filter(event => event.type == HttpEventType.Response),
+					map(event => event.body)
+				)
+		)
+	}
+
+	/** Uploads the thumbnail of a video and replaces the previous one, only for admins */
+	async uploadVideoThumbnail(
+		uuid: string,
+		image: Blob
+	): Promise<{ uuid: string; thumbnailUrl: string }> {
+		return await firstValueFrom(
+			this.http.put<{ uuid: string; thumbnailUrl: string }>(
+				`${environment.tripletoyApiUrl}/videos/${uuid}/thumbnail`,
+				image,
+				{
+					headers: {
+						"Content-Type": image.type,
+						Authorization: Dav.accessToken ?? ""
+					}
+				}
+			)
 		)
 	}
 

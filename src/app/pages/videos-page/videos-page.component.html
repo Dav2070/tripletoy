@@ -1,0 +1,74 @@
+<div class="container slide-up-in">
+	<a class="back-link" routerLink="/playground">
+		<fa-icon class="back-arrow" [icon]="faArrowLeft"></fa-icon>
+		{{ locale.back }}
+	</a>
+
+	<div class="header">
+		<span class="header-icon">
+			<fa-icon [icon]="faPlay"></fa-icon>
+		</span>
+		<div>
+			<h1 class="title">{{ locale.title }}</h1>
+			<p class="subtitle">{{ locale.subtitle }}</p>
+		</div>
+	</div>
+
+	@if (!loading && videos.length > 0) {
+	<div class="chips" role="group" [attr.aria-label]="locale.title">
+		<button
+			type="button"
+			class="chip"
+			[class.selected]="category == null"
+			[attr.aria-pressed]="category == null"
+			(click)="category = null"
+		>
+			{{ locale.all }}
+		</button>
+
+		@for (c of categories; track c) {
+		<button
+			type="button"
+			class="chip"
+			[class.selected]="category == c"
+			[attr.aria-pressed]="category == c"
+			(click)="category = c"
+		>
+			{{ categoryNames[c] }}
+		</button>
+		}
+	</div>
+	}
+
+	@if (loading) {
+	} @else if (videos.length == 0) {
+	<p class="info">{{ locale.noVideos }}</p>
+	} @else if (filteredVideos.length == 0) {
+	<p class="info">{{ locale.noVideosInCategory }}</p>
+	} @else {
+	<div class="videos">
+		@for (video of filteredVideos; track video.uuid) {
+		<a class="video" [routerLink]="['/playground', 'videos', video.uuid]">
+			<div class="thumbnail" [class]="'category-' + video.category">
+				@if (thumbnailUrl(video); as url) {
+				<img [src]="url" alt="" loading="lazy" />
+				}
+				<span class="play">
+					<fa-icon [icon]="faPlay"></fa-icon>
+				</span>
+				@if (isNew(video)) {
+				<span class="badge-new">{{ locale.new }}</span>
+				}
+				@if (video.duration) {
+				<span class="duration">{{ duration(video) }}</span>
+				}
+			</div>
+			<div class="video-info">
+				<span class="video-category">{{ categoryNames[video.category] }}</span>
+				<span class="video-title">{{ video.title }}</span>
+			</div>
+		</a>
+		}
+	</div>
+	}
+</div>
