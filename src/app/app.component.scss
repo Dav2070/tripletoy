@@ -137,12 +137,6 @@ dav-navigation-bar {
 	border: 1px solid var(--dav-color-outline-variant);
 }
 
-@media only screen and (max-width: 576px) {
-	.logo-name {
-		display: none;
-	}
-}
-
 .chats-button {
 	position: relative;
 }

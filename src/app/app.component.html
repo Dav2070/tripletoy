@@ -146,14 +146,6 @@
 <div class="bottom-navbar acrylic">
 	<dav-navigation-bar>
 		<dav-navigation-bar-item
-			[active]="startTabActive"
-			(click)="navigateToStartPage()"
-		>
-			<fa-icon slot="icon" [icon]="faHouse"></fa-icon>
-			<p slot="label">{{ locale.home }}</p>
-		</dav-navigation-bar-item>
-
-		<dav-navigation-bar-item
 			[active]="toysTabActive"
 			(click)="navigateToToysPage()"
 		>

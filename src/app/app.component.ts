@@ -18,7 +18,6 @@ import {
 	faGamepad,
 	faGem,
 	faGlobe,
-	faHouse,
 	faPalette,
 	faPuzzlePiece
 } from "@fortawesome/free-solid-svg-icons"
@@ -56,7 +55,6 @@ export class AppComponent {
 	faCircleUserRegular = faCircleUserRegular
 	faCircleUserSolid = faCircleUserSolid
 	faPuzzlePiece = faPuzzlePiece
-	faHouse = faHouse
 	faCubes = faCubes
 	faGem = faGem
 	faGamepad = faGamepad
