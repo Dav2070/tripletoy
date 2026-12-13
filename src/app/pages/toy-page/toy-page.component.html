@@ -46,6 +46,22 @@
 						></dav-dropdown>
 						<p class="admin-info">{{ locale.categoryInfo }}</p>
 
+						<!-- Admins can edit and delete every toy that has not been sold yet -->
+						@if (!toy.sold && !toy.mine) {
+							<div class="owner-buttons">
+								<dav-button tonal (click)="navigateToEditPage()">
+									{{ locale.edit }}
+								</dav-button>
+								<dav-button
+									color="secondary"
+									tonal
+									(click)="showDeleteDialog()"
+								>
+									{{ locale.delete }}
+								</dav-button>
+							</div>
+						}
+
 						@if (categoryError) {
 							<p class="notice error">{{ categoryError }}</p>
 						}

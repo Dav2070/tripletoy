@@ -155,7 +155,10 @@ export class ToyPageComponent {
 		try {
 			await this.apiService.deleteToy(this.toy.uuid)
 			this.deleteDialogVisible = false
-			this.routingService.navigateToUserPage()
+
+			// Admins may delete the toys of other users, those are not on the user page
+			if (this.toy.mine) this.routingService.navigateToUserPage()
+			else this.routingService.navigateToToysPage()
 		} catch (error) {
 			console.error(error)
 			this.deleteError = this.locale.deleteError

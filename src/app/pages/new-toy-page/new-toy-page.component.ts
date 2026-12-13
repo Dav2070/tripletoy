@@ -164,7 +164,8 @@ export class NewToyPageComponent implements OnDestroy {
 			console.error(error)
 		}
 
-		if (toy == null || !toy.mine || toy.sold) {
+		// Admins can edit the toys of every user
+		if (toy == null || (!toy.mine && !this.isAdmin) || toy.sold) {
 			this.notEditable = true
 		} else {
 			this.title = toy.title
