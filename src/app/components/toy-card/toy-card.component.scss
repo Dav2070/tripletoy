@@ -1,4 +1,11 @@
+// The grid stretches the cards of a row to the same height, the card fills it
+:host {
+	display: block;
+}
+
 .toy-card {
+	height: 100%;
+	box-sizing: border-box;
 	display: flex;
 	flex-direction: column;
 	overflow: hidden;
@@ -69,9 +76,9 @@
 	margin: 0;
 	font-size: 18px;
 	font-weight: 500;
-	overflow: hidden;
-	text-overflow: ellipsis;
-	white-space: nowrap;
+	// Long titles wrap instead of being cut off
+	overflow-wrap: anywhere;
+	hyphens: auto;
 }
 
 .toy-card.sold .toy-image {
