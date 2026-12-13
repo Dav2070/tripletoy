@@ -51,10 +51,12 @@
 	aspect-ratio: 1;
 }
 
-.photo:nth-child(odd) {
+.photo[draggable="true"] {
+	cursor: grab;
 }
 
-.photo:nth-child(even) {
+.photo.dragging {
+	opacity: 0.4;
 }
 
 .photo img {
@@ -80,6 +82,56 @@
 	border: none;
 	border-radius: 50%;
 	cursor: pointer;
+}
+
+.photo-cover {
+	position: absolute;
+	top: 6px;
+	inset-inline-start: 6px;
+	padding: 2px 8px;
+	font-size: 12px;
+	font-weight: 700;
+	color: #2a2140;
+	background-color: var(--toy-yellow);
+	border-radius: 999px;
+}
+
+.photo-actions {
+	position: absolute;
+	right: 4px;
+	bottom: 4px;
+	left: 4px;
+	display: flex;
+	justify-content: space-between;
+	gap: 4px;
+}
+
+.photo-move {
+	width: 28px;
+	height: 28px;
+	padding: 0;
+	font-size: 18px;
+	line-height: 1;
+	color: #2a2140;
+	background-color: color-mix(in srgb, white 85%, transparent);
+	border: none;
+	border-radius: 50%;
+	box-shadow: 0 1px 4px rgb(0 0 0 / 25%);
+	cursor: pointer;
+}
+
+.photo-move:disabled {
+	visibility: hidden;
+}
+
+.photo-move-icon {
+	display: inline-block;
+	margin-top: -2px;
+}
+
+// The arrows point into the reading direction
+:host-context([dir="rtl"]) .photo-move-icon {
+	transform: scaleX(-1);
 }
 
 .address-form {

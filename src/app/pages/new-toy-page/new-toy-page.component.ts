@@ -27,10 +27,10 @@ import {
 	toyPhotoTypes
 } from "src/constants/constants"
 
-interface SelectedPhoto {
-	file: File
-	previewUrl: string
-}
+/** A photo in the form, either already uploaded or selected and not uploaded yet */
+type FormPhoto =
+	| { uploaded: ToyPhoto; file?: undefined; previewUrl: string }
+	| { uploaded?: undefined; file: File; previewUrl: string }
 
 @Component({
 	templateUrl: "./new-toy-page.component.html",
@@ -58,7 +58,10 @@ export class NewToyPageComponent implements OnDestroy {
 	description: string = ""
 	price: string = ""
 	priceError: string = ""
-	photos: SelectedPhoto[] = []
+	/** All photos in the order in which they are shown, the first one is the cover */
+	photos: FormPhoto[] = []
+	/** The uuids of the uploaded photos in the order of the API, to find out if the order changed */
+	private savedOrder: string[] = []
 	photoTypes = toyPhotoTypes.join(",")
 	photoError: string = ""
 	// The address is needed to sell toys, it is asked for if the profile has none
@@ -74,9 +77,7 @@ export class NewToyPageComponent implements OnDestroy {
 	addressError: string = ""
 	// Set when an existing toy is edited
 	editUuid: string = null
-	existingPhotos: ToyPhoto[] = []
 	notEditable: boolean = false
-	getPhotoUrl = getToyPhotoUrl
 	// The toy is created only once, even if uploading the photos has to be retried
 	createdToy: Toy = null
 	error: string = ""
@@ -97,10 +98,6 @@ export class NewToyPageComponent implements OnDestroy {
 	get pageTitle(): string {
 		if (this.isEdit) return this.locale.editTitle
 		return this.category == "NORMAL" ? this.locale.title : this.locale.newProductTitle
-	}
-
-	get photoCount(): number {
-		return this.existingPhotos.length + this.photos.length
 	}
 
 	async ngOnInit() {
@@ -171,7 +168,11 @@ export class NewToyPageComponent implements OnDestroy {
 			this.title = toy.title
 			this.description = toy.description ?? ""
 			this.price = (toy.price / 100).toString().replace(".", ",")
-			this.existingPhotos = toy.photos
+			this.photos = toy.photos.map(photo => ({
+				uploaded: photo,
+				previewUrl: getToyPhotoUrl(photo)
+			}))
+			this.savedOrder = toy.photos.map(photo => photo.uuid)
 			this.category = toy.category
 			this.originalCategory = toy.category
 		}
@@ -198,7 +199,7 @@ export class NewToyPageComponent implements OnDestroy {
 		this.photoError = ""
 
 		for (const file of Array.from(input.files ?? [])) {
-			if (this.photoCount >= toyPhotoMaxCount) {
+			if (this.photos.length >= toyPhotoMaxCount) {
 				this.photoError = this.locale.tooManyPhotos
 				break
 			}
@@ -218,29 +219,69 @@ export class NewToyPageComponent implements OnDestroy {
 		input.value = ""
 	}
 
-	removePhoto(photo: SelectedPhoto) {
-		URL.revokeObjectURL(photo.previewUrl)
-		this.photos = this.photos.filter(p => p != photo)
-		this.photoError = ""
+	/** Moves a photo to another place, the photos in between move up by one */
+	movePhoto(from: number, to: number) {
+		if (from == to || to < 0 || to >= this.photos.length) return
+
+		const photos = [...this.photos]
+		photos.splice(to, 0, ...photos.splice(from, 1))
+		this.photos = photos
 	}
 
-	async removeExistingPhoto(photo: ToyPhoto) {
-		this.photoError = ""
-		this.loading = true
+	// The photos can also be sorted with drag and drop on devices with a mouse
+	dragIndex: number = null
 
-		try {
-			await this.apiService.deleteToyPhoto(this.editUuid, photo.uuid)
-			this.existingPhotos = this.existingPhotos.filter(p => p != photo)
-		} catch (error) {
-			console.error(error)
-			this.photoError = this.locale.saveError
+	dragStart(index: number, event: DragEvent) {
+		this.dragIndex = index
+		event.dataTransfer.effectAllowed = "move"
+		// Firefox only starts dragging with data
+		event.dataTransfer.setData("text/plain", "")
+	}
+
+	/** Moves the dragged photo to the place of the photo below the pointer */
+	dragOver(index: number, event: DragEvent) {
+		if (this.dragIndex == null) return
+
+		event.preventDefault()
+		if (index == this.dragIndex) return
+
+		this.movePhoto(this.dragIndex, index)
+		this.dragIndex = index
+	}
+
+	async removePhoto(photo: FormPhoto) {
+		this.photoError = ""
+
+		if (photo.uploaded != null) {
+			this.loading = true
+
+			try {
+				await this.apiService.deleteToyPhoto(
+					this.createdToy?.uuid ?? this.editUuid,
+					photo.uploaded.uuid
+				)
+			} catch (error) {
+				console.error(error)
+				this.photoError = this.locale.saveError
+				this.loading = false
+				return
+			}
+
+			this.loading = false
+		} else {
+			URL.revokeObjectURL(photo.previewUrl)
 		}
 
-		this.loading = false
+		this.photos = this.photos.filter(p => p != photo)
+		this.savedOrder = this.savedOrder.filter(
+			uuid => uuid != photo.uploaded?.uuid
+		)
 	}
 
 	ngOnDestroy() {
-		this.photos.forEach(p => URL.revokeObjectURL(p.previewUrl))
+		this.photos
+			.filter(p => p.file != null)
+			.forEach(p => URL.revokeObjectURL(p.previewUrl))
 	}
 
 	navigateToUserPage() {
@@ -339,14 +380,41 @@ export class NewToyPageComponent implements OnDestroy {
 			return
 		}
 
-		// Upload the photos one by one, uploaded photos are removed from the list
+		// Upload the photos one by one, uploaded photos keep their place in the list
 		for (const photo of [...this.photos]) {
+			if (photo.file == null) continue
+
 			try {
-				await this.apiService.uploadToyPhoto(this.createdToy.uuid, photo.file)
-				this.removePhoto(photo)
+				const uploaded = await this.apiService.uploadToyPhoto(
+					this.createdToy.uuid,
+					photo.file
+				)
+				URL.revokeObjectURL(photo.previewUrl)
+
+				this.photos[this.photos.indexOf(photo)] = {
+					uploaded,
+					previewUrl: getToyPhotoUrl(uploaded)
+				}
+
+				// The API adds new photos at the end
+				this.savedOrder.push(uploaded.uuid)
 			} catch (error) {
 				console.error(error)
 				this.error = this.locale.photoUploadError
+				this.loading = false
+				return
+			}
+		}
+
+		const order = this.photos.map(p => p.uploaded.uuid)
+
+		if (order.join() != this.savedOrder.join()) {
+			try {
+				await this.apiService.updateToyPhotoOrder(this.createdToy.uuid, order)
+				this.savedOrder = order
+			} catch (error) {
+				console.error(error)
+				this.error = this.locale.photoOrderError
 				this.loading = false
 				return
 			}

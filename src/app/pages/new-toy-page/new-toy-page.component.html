@@ -96,25 +96,23 @@
 			<span class="photos-label">{{ locale.photosLabel }}</span>
 			<span class="photos-info">{{ locale.photosInfo }}</span>
 
-			@if (photoCount > 0) {
+			@if (photos.length > 0) {
 			<div class="photo-list">
-				@for (photo of existingPhotos; track photo.uuid) {
-				<div class="photo">
-					<img [src]="getPhotoUrl(photo)" alt="" />
-					<button
-						type="button"
-						class="photo-remove"
-						[attr.aria-label]="locale.removePhoto"
-						[disabled]="loading"
-						(click)="removeExistingPhoto(photo)"
-					>
-						×
-					</button>
-				</div>
-				}
-				@for (photo of photos; track photo.previewUrl) {
-				<div class="photo">
-					<img [src]="photo.previewUrl" alt="" />
+				@for (photo of photos; track photo.previewUrl; let i = $index, last = $last) {
+				<div
+					class="photo"
+					[class.dragging]="i == dragIndex"
+					[draggable]="!loading"
+					(dragstart)="dragStart(i, $event)"
+					(dragover)="dragOver(i, $event)"
+					(dragend)="dragIndex = null"
+				>
+					<img [src]="photo.previewUrl" alt="" draggable="false" />
+
+					@if (i == 0) {
+					<span class="photo-cover">{{ locale.coverPhoto }}</span>
+					}
+
 					<button
 						type="button"
 						class="photo-remove"
@@ -124,6 +122,41 @@
 					>
 						×
 					</button>
+
+					@if (photos.length > 1) {
+					<div class="photo-actions">
+						<button
+							type="button"
+							class="photo-move"
+							[attr.aria-label]="locale.movePhotoBack"
+							[disabled]="loading || i == 0"
+							(click)="movePhoto(i, i - 1)"
+						>
+							<span class="photo-move-icon">‹</span>
+						</button>
+						@if (i > 0) {
+						<button
+							type="button"
+							class="photo-move"
+							[attr.aria-label]="locale.makeCoverPhoto"
+							[title]="locale.makeCoverPhoto"
+							[disabled]="loading"
+							(click)="movePhoto(i, 0)"
+						>
+							★
+						</button>
+						}
+						<button
+							type="button"
+							class="photo-move"
+							[attr.aria-label]="locale.movePhotoForward"
+							[disabled]="loading || last"
+							(click)="movePhoto(i, i + 1)"
+						>
+							<span class="photo-move-icon">›</span>
+						</button>
+					</div>
+					}
 				</div>
 				}
 			</div>

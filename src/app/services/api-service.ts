@@ -888,6 +888,20 @@ export class ApiService {
 		)
 	}
 
+	/** Changes the order of the photos of a toy, photoUuids must contain every photo of the toy */
+	async updateToyPhotoOrder(
+		toyUuid: string,
+		photoUuids: string[]
+	): Promise<void> {
+		await firstValueFrom(
+			this.http.put(
+				`${environment.tripletoyApiUrl}/toys/${toyUuid}/photos/order`,
+				{ photos: photoUuids },
+				{ headers: { Authorization: Dav.accessToken ?? "" } }
+			)
+		)
+	}
+
 	/** Lists the chats of the logged in user, the chat with the latest message first */
 	async listMyChats(): Promise<Chat[]> {
 		const result = await firstValueFrom(
