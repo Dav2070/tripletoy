@@ -3,24 +3,11 @@
 
 	@if (toy != null) {
 		<div class="toy-container">
-			<div class="toy-images">
-				<img class="toy-image" [src]="imageUrl" [alt]="toy.title" />
-
-				@if (toy.photos.length > 1) {
-					<div class="toy-thumbnails">
-						@for (photo of toy.photos; track photo.uuid; let i = $index) {
-							<button
-								type="button"
-								class="toy-thumbnail"
-								[class.selected]="i == selectedPhotoIndex"
-								(click)="selectedPhotoIndex = i"
-							>
-								<img [src]="getPhotoUrl(photo)" alt="" />
-							</button>
-						}
-					</div>
-				}
-			</div>
+			<app-photo-gallery
+				class="toy-images"
+				[photos]="toy.photos"
+				[title]="toy.title"
+			></app-photo-gallery>
 
 			<div class="toy-details toy-box">
 				<dav-header size="lg" alignment="start">{{ toy.title }}</dav-header>

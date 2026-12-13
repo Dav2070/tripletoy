@@ -7,26 +7,25 @@ import { ActivatedRoute, RouterLink } from "@angular/router"
 import { CombinedGraphQLErrors } from "@apollo/client/errors"
 import { Dav } from "dav-js"
 import { DropdownOption, DropdownOptionType } from "dav-ui-components"
+import { PhotoGalleryComponent } from "src/app/components/photo-gallery/photo-gallery.component"
 import { RoutingService } from "src/app/services/routing-service"
 import { DataService } from "src/app/services/data-service"
 import { ApiService } from "src/app/services/api-service"
 import { LocalizationService } from "src/app/services/localization-service"
 import { Toy, ToyCategory, toyCategories } from "src/app/misc/types"
-import { formatPrice, getToyPhotoUrl } from "src/app/misc/utils"
-import { defaultToyImageUrl } from "src/constants/constants"
+import { formatPrice } from "src/app/misc/utils"
 import { environment } from "src/environments/environment"
 
 @Component({
 	templateUrl: "./toy-page.component.html",
 	styleUrl: "./toy-page.component.scss",
 	changeDetection: ChangeDetectionStrategy.Eager,
-	imports: [RouterLink],
+	imports: [RouterLink, PhotoGalleryComponent],
 	schemas: [CUSTOM_ELEMENTS_SCHEMA]
 })
 export class ToyPageComponent {
 	locale = this.localizationService.locale.toyPage
 	notFoundLocale = this.localizationService.locale.notFoundPage
-	selectedPhotoIndex: number = 0
 	toy: Toy = null
 	price: string = ""
 	listedOn: string = ""
@@ -55,13 +54,6 @@ export class ToyPageComponent {
 		private localizationService: LocalizationService,
 		private routingService: RoutingService
 	) {}
-
-	getPhotoUrl = getToyPhotoUrl
-
-	get imageUrl(): string {
-		const photo = this.toy?.photos?.[this.selectedPhotoIndex]
-		return photo ? getToyPhotoUrl(photo) : defaultToyImageUrl
-	}
 
 	get buyLabel(): string {
 		return this.locale.buy.replace("{0}", this.price)

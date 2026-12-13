@@ -1,0 +1,118 @@
+<div class="gallery">
+	<div class="stage">
+		@if (photos.length == 0) {
+			<img class="photo placeholder" [src]="defaultImageUrl" [alt]="title" />
+		} @else {
+			<div class="track" #track (scroll)="trackScroll()">
+				@for (photo of photos; track photo.uuid; let i = $index) {
+					<button
+						type="button"
+						class="slide"
+						[attr.aria-label]="locale.enlargePhoto"
+						(click)="openFullscreen()"
+					>
+						<img
+							class="photo"
+							[src]="getPhotoUrl(photo)"
+							[alt]="i == 0 ? title : ''"
+							[attr.loading]="i == 0 ? null : 'lazy'"
+							draggable="false"
+						/>
+					</button>
+				}
+			</div>
+		}
+
+		@if (photos.length > 1) {
+			<button
+				type="button"
+				class="arrow previous"
+				[attr.aria-label]="locale.previousPhoto"
+				(click)="previous()"
+			>
+				<span class="arrow-icon">‹</span>
+			</button>
+			<button
+				type="button"
+				class="arrow next"
+				[attr.aria-label]="locale.nextPhoto"
+				(click)="next()"
+			>
+				<span class="arrow-icon">›</span>
+			</button>
+
+			<span class="counter" aria-live="polite">
+				<span class="visually-hidden">{{ getPositionText(selectedIndex) }}</span>
+				<span aria-hidden="true">{{ selectedIndex + 1 }} / {{ photos.length }}</span>
+			</span>
+		}
+	</div>
+
+	@if (photos.length > 1) {
+		<div class="thumbnails" #thumbnails>
+			@for (photo of photos; track photo.uuid; let i = $index) {
+				<button
+					type="button"
+					class="thumbnail"
+					[class.selected]="i == selectedIndex"
+					[attr.aria-label]="getPositionText(i)"
+					[attr.aria-current]="i == selectedIndex ? 'true' : null"
+					(click)="select(i)"
+				>
+					<img [src]="getPhotoUrl(photo)" alt="" loading="lazy" />
+				</button>
+			}
+		</div>
+	}
+</div>
+
+@if (fullscreen) {
+	<div
+		class="lightbox"
+		role="dialog"
+		aria-modal="true"
+		[attr.aria-label]="title"
+		(click)="closeFullscreen()"
+		(touchstart)="touchStart($event)"
+		(touchend)="touchEnd($event)"
+	>
+		<img
+			class="lightbox-photo"
+			[src]="selectedPhotoUrl"
+			[alt]="title"
+			(click)="$event.stopPropagation()"
+		/>
+
+		<button
+			type="button"
+			class="lightbox-close"
+			[attr.aria-label]="locale.closePhoto"
+			(click)="closeFullscreen()"
+		>
+			×
+		</button>
+
+		@if (photos.length > 1) {
+			<button
+				type="button"
+				class="arrow previous lightbox-arrow"
+				[attr.aria-label]="locale.previousPhoto"
+				(click)="previous(); $event.stopPropagation()"
+			>
+				<span class="arrow-icon">‹</span>
+			</button>
+			<button
+				type="button"
+				class="arrow next lightbox-arrow"
+				[attr.aria-label]="locale.nextPhoto"
+				(click)="next(); $event.stopPropagation()"
+			>
+				<span class="arrow-icon">›</span>
+			</button>
+
+			<span class="lightbox-counter">
+				{{ selectedIndex + 1 }} / {{ photos.length }}
+			</span>
+		}
+	</div>
+}
