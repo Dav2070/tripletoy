@@ -158,10 +158,6 @@ export class DrawingsPageComponent {
 		Dav.ShowLoginPage(environment.apiKey, window.location.origin + "/drawings")
 	}
 
-	showSignupPage() {
-		Dav.ShowSignupPage(environment.apiKey, window.location.origin + "/drawings")
-	}
-
 	navigateToDrawingPage() {
 		this.routingService.navigateToDrawingPage()
 	}

@@ -159,10 +159,6 @@ export class UserPageComponent {
 		Dav.ShowLoginPage(environment.apiKey, window.location.origin)
 	}
 
-	showSignupPage() {
-		Dav.ShowSignupPage(environment.apiKey, window.location.origin)
-	}
-
 	logout() {
 		this.dataService.dav.Logout().then(() => (window.location.href = "/user"))
 	}
